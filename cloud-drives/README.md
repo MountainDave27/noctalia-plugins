@@ -38,6 +38,10 @@ rclone services that are in use show up on their own. For anything else, click t
 
 A new service can get a nicer name and a logo. **Find** looks the brand up on [Simple Icons](https://simpleicons.org), or you can use any picture you have. The well-known clouds bring their own. And if you'd rather not have a row of colourful squares, you can turn logos off.
 
+It doesn't have to be rclone. One of my own two syncs is a plain script, and a restic backup or a Jellyfin server would fit in just as well. You see if it runs, you get its log and a notification when it fails, and you can start it again. If it has a timer, you can change the times too.
+
+Free space, the pie and the folder button are only for rclone drives. Other mounts, like sshfs or a Samba share, won't show up as drives.
+
 ## Making it yours
 
 Colours, fonts and corners come from your Noctalia theme. The gear opens the settings, where you can pick another accent colour, make the rows compact, or hide what you don't need. You can also choose how often it checks and whether the panel hangs from the bar or floats. It speaks English and Slovak.
