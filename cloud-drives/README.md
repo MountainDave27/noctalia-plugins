@@ -12,13 +12,13 @@ The files in the pictures are made up. You don't need to see my Google Drive. No
 
 It moves to the top, shows the last lines of its log and gives you a button to try again.
 
-You also get a notification if a drive stays down for more than a minute and a half, or if a sync fails. One, not one every minute. A drive that's nearly full gets one too.
+You also get a notification if a drive stays down for more than a minute and a half, or if a sync fails. Just one, not one every minute. A drive that's nearly full gets one too.
 
 ## Where did all the space go?
 
 ![Folders on Google Drive, the biggest first](screenshots/space.webp)
 
-The pie icon counts a drive and lists its folders, biggest first. Click one to look inside. If the cloud counts more than your files add up to, it says so, because that's often a full trash. That's how I found out why my smallest drive had 114 MB left.
+The pie icon scans a drive and lists its folders, biggest first. Click one to look inside. If the cloud counts more than your files add up to, it says so, because that's often a full trash. That's how I found out why my smallest drive had 114 MB left.
 
 It only shows you the mess. Deleting is up to you.
 
@@ -28,7 +28,7 @@ It only shows you the mess. Deleting is up to you.
 
 You see when each one last finished, whether it went through and when it runs next. The play button runs it now. The clock changes when it runs: every 15 minutes, every few hours, or every day at the times you type.
 
-Your timer file stays as you wrote it. The new times go into a small file next to it, and **Original times** takes it away again.
+Your timer file stays as you wrote it. The new times go into a small drop-in file of their own, and **Original times** takes it away again.
 
 ## Adding your own
 
@@ -48,7 +48,7 @@ Colours, fonts and corners come from your Noctalia theme. The gear opens the set
 
 There's an icon for the bar, which can stay hidden until something goes wrong, and a tile for the Control Center (Settings → Control Center → Shortcuts, **Cloud Drives**).
 
-For a key, **Keyboard shortcut** at the bottom of the list copies a ready line for niri, Hyprland or Sway. On niri it looks like this:
+For a key, **Keyboard shortcut** at the bottom of the list copies a ready line for niri, Hyprland or Sway. On niri, for example:
 
 ```kdl
 Mod+Shift+C { spawn "noctalia" "msg" "panel-toggle" "mountaindave27/cloud-drives:panel"; }
@@ -60,19 +60,32 @@ To add a cloud or move files around, rclone has a web GUI of its own (`rclone gu
 
 It can also delete things, and it keeps running after you close the tab. The panel shows it for as long as it runs and gives you a Stop button.
 
+## Getting it
+
+```sh
+noctalia msg plugins source add mountaindave27 git https://github.com/MountainDave27/noctalia-plugins
+noctalia msg plugins enable mountaindave27/cloud-drives
+```
+
+Then add the tile or the bar icon in Noctalia's settings.
+
 ## What it needs
 
-Noctalia 5.6 or newer, and drives and syncs that run as systemd user services (`systemctl --user`). If you start rclone from a script or your compositor's autostart, or as a system service, the plugin won't see it. The GUI button needs an rclone that knows `rclone gui`. I've only tried it all on Noctalia 5.8.0 with rclone 1.76.
+Noctalia 5.6 or newer, and drives and syncs that run as systemd user services (`systemctl --user`). If you start rclone by hand, from your compositor's autostart, or as a system service, the plugin won't see it. The GUI button needs an rclone that knows `rclone gui`. I've only tried it all on Noctalia 5.8.0 with rclone 1.76.
 
 ## The small print, in normal print
 
 - **It's light.** Once a minute it asks systemd how things are, which takes a few milliseconds. On my laptop it added about 3 MB of memory to Noctalia. Free space is checked once an hour, or every five minutes while the panel is open, one drive at a time.
-- **It doesn't touch your files.** Counting a drive reads names and sizes, not what's inside. The list stays on your computer.
+- **It doesn't touch your files.** Scanning a drive reads names and sizes, not what's inside. The list stays on your computer.
 - **It doesn't ask for passwords.** It asks rclone only for the names and types of your remotes.
 - **It asks first.** Services start or restart only when you click, and reconnecting a drive wants a second click, because it cuts off open files.
-- **It goes online for one thing of its own:** the logo, when you click Find. Then simpleicons.org gets the name you typed. Everything else goes through your own rclone.
-- **"Connected" has a limit.** It means rclone is running and the folder is mounted. If your internet drops while rclone keeps running, it will still say connected.
+- **It contacts one website itself:** simpleicons.org, and only when you click Find. It gets the name you're looking for. Everything else goes through your own rclone.
+- **"Connected" means mounted, not online.** rclone is running and the folder is there. If your internet drops while rclone keeps running, it will still say connected.
 
-If you remove the plugin, changed sync times stay changed. Click **Original times** first, or delete `cloud-drives.conf` from `~/.config/systemd/user/<your timer>.timer.d/`. Your list, names and logos are in `~/.local/state/noctalia/plugins/data/mountaindave27/cloud-drives/`.
+## Before you remove it
+
+**Sync times you changed stay changed.** Click **Original times** first. If the plugin is already gone, delete `cloud-drives.conf` from `~/.config/systemd/user/<your timer>.timer.d/` and run `systemctl --user daemon-reload`.
+
+Your list, names and logos are in `~/.local/state/noctalia/plugins/data/mountaindave27/cloud-drives/`.
 
 The logos come from Simple Icons and belong to the companies behind them.
