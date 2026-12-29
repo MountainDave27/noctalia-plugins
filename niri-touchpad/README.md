@@ -15,6 +15,8 @@ The tile is lit while the touchpad works.
 
 ## The panel
 
+![The Touchpad panel with its switches and the pointer speed slider](screenshots/panel.webp)
+
 | Switch | What it's called in niri |
 | --- | --- |
 | Touchpad enabled | `off`, only the other way round |
