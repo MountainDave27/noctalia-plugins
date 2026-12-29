@@ -1,0 +1,105 @@
+id = "mountaindave27/cloud-drives"
+name = "Cloud Drives"
+version = "1.0.0"
+plugin_api = 56
+author = "MountainDave27"
+license = "MIT"
+dependencies = ["systemd", "rclone"]
+tags = ["bar", "panel", "shortcut", "system", "utility"]
+icon = "cloud"
+description = "See whether your rclone drives are connected and your syncs went through, and fix them with one click."
+
+[[setting]]
+key = "notifications"
+type = "bool"
+label_key = "settings.notifications.label"
+description_key = "settings.notifications.description"
+default = true
+
+[[setting]]
+key = "check_every"
+type = "select"
+label_key = "settings.check_every.label"
+description_key = "settings.check_every.description"
+default = "60"
+options = [
+  { value = "30", label_key = "settings.check_every.30" },
+  { value = "60", label_key = "settings.check_every.60" },
+  { value = "300", label_key = "settings.check_every.300" },
+  { value = "900", label_key = "settings.check_every.900" },
+]
+
+[[setting]]
+key = "low_space"
+type = "bool"
+label_key = "settings.low_space.label"
+description_key = "settings.low_space.description"
+default = true
+
+[[setting]]
+key = "show_space"
+type = "bool"
+label_key = "settings.show_space.label"
+description_key = "settings.show_space.description"
+default = true
+
+[[setting]]
+key = "logos"
+type = "bool"
+label_key = "settings.logos.label"
+description_key = "settings.logos.description"
+default = true
+
+[[setting]]
+key = "accent"
+type = "select"
+label_key = "settings.accent.label"
+default = "primary"
+options = [
+  { value = "primary", label_key = "settings.accent.primary" },
+  { value = "secondary", label_key = "settings.accent.secondary" },
+  { value = "tertiary", label_key = "settings.accent.tertiary" },
+]
+
+[[setting]]
+key = "compact"
+type = "bool"
+label_key = "settings.compact.label"
+description_key = "settings.compact.description"
+default = false
+
+[[setting]]
+key = "cards"
+type = "bool"
+label_key = "settings.cards.label"
+description_key = "settings.cards.description"
+default = true
+
+[[service]]
+id = "service"
+entry = "service.luau"
+
+[[shortcut]]
+id = "tile"
+entry = "shortcut.luau"
+
+[[widget]]
+id = "status"
+entry = "widget.luau"
+
+  [[widget.setting]]
+  key = "only_problems"
+  type = "bool"
+  label_key = "settings.only_problems.label"
+  description_key = "settings.only_problems.description"
+  default = false
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 440
+height = "content"
+max_height = 740
+placement = "attached"
+position = "auto"
+open_near_click = true

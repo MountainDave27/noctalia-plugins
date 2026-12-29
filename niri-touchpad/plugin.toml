@@ -1,6 +1,6 @@
 id = "mountaindave27/niri-touchpad"
 name = "Niri Touchpad"
-version = "1.0.0"
+version = "1.1.0"
 plugin_api = 43
 author = "MountainDave27"
 license = "MIT"
@@ -8,6 +8,31 @@ dependencies = ["niri"]
 tags = ["niri", "panel", "shortcut", "system", "utility"]
 icon = "pointer"
 description = "Turn the touchpad on or off and change its niri input settings from a control-center tile and panel."
+
+[[setting]]
+key = "accent"
+type = "select"
+label_key = "settings.accent.label"
+default = "primary"
+options = [
+  { value = "primary", label_key = "settings.accent.primary" },
+  { value = "secondary", label_key = "settings.accent.secondary" },
+  { value = "tertiary", label_key = "settings.accent.tertiary" },
+]
+
+[[setting]]
+key = "compact"
+type = "bool"
+label_key = "settings.compact.label"
+description_key = "settings.compact.description"
+default = false
+
+[[setting]]
+key = "cards"
+type = "bool"
+label_key = "settings.cards.label"
+description_key = "settings.cards.description"
+default = true
 
 [[service]]
 id = "service"
@@ -21,6 +46,8 @@ entry = "shortcut.luau"
 id = "panel"
 entry = "panel.luau"
 width = 400
-height = 440
-placement = "floating"
-position = "center"
+height = "content"
+max_height = 700
+placement = "attached"
+position = "auto"
+open_near_click = true

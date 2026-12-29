@@ -16,6 +16,7 @@
     "enabled": "Touchpad enabled"
   },
   "panel": {
+    "close": "Close",
     "disable_with_mouse": "Disable when a mouse is connected",
     "dwt": "Disable while typing",
     "enabled": "Touchpad enabled",
@@ -27,7 +28,35 @@
     "natural_scroll": "Natural scrolling",
     "reset": "Reset",
     "reset_tooltip": "Back to niri's default speed (0 %)",
-    "speed": "Pointer speed: {value} %",
+    "section_gestures": "Clicks and scrolling",
+    "section_pointer": "Pointer",
+    "settings": "Settings",
+    "speed": "Speed: {value} %",
+    "state_mouse": "Off while a mouse is connected",
+    "state_off": "Off",
+    "state_on": "On",
     "tap": "Tap to click"
+  },
+  "settings": {
+    "accent": {
+      "label": "Accent colour",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "tertiary": "Tertiary"
+    },
+    "cards": {
+      "description": "Turn it off for a flatter look.",
+      "label": "Background behind groups"
+    },
+    "compact": {
+      "description": "Smaller icons and less space between rows.",
+      "label": "Compact rows"
+    }
+  },
+  "shortcut": {
+    "body": "Copies a line for your niri config that turns the touchpad off and on. Change the keys to whatever you like.",
+    "copied": "Copied. Paste it into binds in your niri config.",
+    "copy": "Copy",
+    "title": "Keyboard shortcut"
   }
 }

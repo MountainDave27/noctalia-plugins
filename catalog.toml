@@ -4,7 +4,7 @@
 [[plugin]]
 id = "mountaindave27/niri-touchpad"
 name = "Niri Touchpad"
-version = "1.0.0"
+version = "1.1.0"
 author = "MountainDave27"
 license = "MIT"
 icon = "pointer"
@@ -12,3 +12,15 @@ description = "Turn the touchpad on or off and change its niri input settings fr
 plugin_api = 43
 tags = ["niri", "panel", "shortcut", "system", "utility"]
 dependencies = ["niri"]
+
+[[plugin]]
+id = "mountaindave27/cloud-drives"
+name = "Cloud Drives"
+version = "1.0.0"
+author = "MountainDave27"
+license = "MIT"
+icon = "cloud"
+description = "See whether your rclone drives are connected and your syncs went through, and fix them with one click."
+plugin_api = 56
+tags = ["bar", "panel", "shortcut", "system", "utility"]
+dependencies = ["systemd", "rclone"]

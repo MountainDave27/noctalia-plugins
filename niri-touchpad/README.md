@@ -27,7 +27,7 @@ The tile is lit while the touchpad works.
 | Middle click with two buttons | `middle-emulation` |
 | Left-handed | `left-handed` |
 
-Below them is a slider for pointer speed (`accel-speed`). If you get lost in it, Reset takes you back to niri's default.
+Under the switches is a slider for pointer speed (`accel-speed`). If you get lost in it, Reset takes you back to niri's default.
 
 You can also open the panel without the tile:
 
@@ -37,7 +37,7 @@ noctalia msg panel-toggle mountaindave27/niri-touchpad:panel
 
 ## A key for it
 
-If your laptop has no key for the touchpad, or has one that does nothing, give the job to another one. In your niri config:
+If your laptop has no key for the touchpad, or has one that does nothing, give the job to another one. **Keyboard shortcut** at the bottom of the panel copies this line, and you paste it into `binds` in your niri config:
 
 ```kdl
 binds {
@@ -46,6 +46,12 @@ binds {
 ```
 
 Instead of `toggle` you can also use `enable`, `disable` or `refresh`. The last one just reads the config again and updates the tile.
+
+## Making it yours
+
+Colours, fonts and corners come from your Noctalia theme. The gear in the panel opens the settings: another accent colour from the theme, compact rows, or no background behind the groups. That's also where you choose if the panel hangs from the bar or floats, and where on the screen.
+
+Noctalia panels can't be dragged with the mouse, so the position setting is the way to move it.
 
 ## With a mouse plugged in
 
@@ -79,4 +85,4 @@ input {
 
 The whole block on one line, or several options on one line, is too much for it. It tells you so and changes nothing.
 
-It also guesses whether a mouse is connected from what the system reports, and some keyboards and USB receivers claim to be mice. This only plays a part when "Disable when a mouse is connected" is on. If the guess is wrong, the tile shows the wrong state and the right click or the key may do the opposite of what you expect. The first switch in the panel doesn't guess.
+It also guesses whether a mouse is connected from what the system reports, and some keyboards and USB receivers claim to be mice. This only plays a part when "Disable when a mouse is connected" is on. If the guess is wrong, the tile and the top of the panel show the wrong state, and the right click or the key may do the opposite of what you expect. The first switch in the panel doesn't guess.
