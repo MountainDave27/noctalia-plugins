@@ -362,11 +362,6 @@ local function discover()
 			return failed()
 		end
 		local ids = {}
-		for _, f in ipairs(list) do
-			if model.validUnit(f.unit_file) then
-				table.insert(ids, f.unit_file)
-			end
-		end
 		local found = {}
 		local function step(from)
 			if from > #ids then
@@ -404,7 +399,14 @@ local function discover()
 				failed()
 			end
 		end
-		step(1)
+		local asked = noctalia.runAsync({ "systemctl", "--user", "list-units", "--all", "--type=service", "--output=json" }, function(u)
+			local loaded = u.exitCode == 0 and noctalia.json.decode(u.stdout)
+			ids = model.units(list, type(loaded) == "table" and loaded or nil)
+			step(1)
+		end)
+		if not asked then
+			failed()
+		end
 	end)
 	if not ok then
 		failed()

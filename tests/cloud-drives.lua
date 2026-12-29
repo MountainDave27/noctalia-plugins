@@ -74,6 +74,20 @@ eq(m.validUnit("a.timer"), false, "not a service")
 eq(m.validUnit("x@.service"), false, "template")
 eq(m.validUnit(nil), false, "nil")
 
+-- rclone@gdrive.service has no file of its own, only rclone@.service has.
+local ids = m.units(
+	{ { unit_file = "rclone@.service" }, { unit_file = "a.service" }, { unit_file = "app-x@autostart.service" } },
+	{
+		{ unit = "rclone@gdrive.service", load = "loaded" },
+		{ unit = "app-x@autostart.service", load = "loaded" },
+		{ unit = "gone@old.service", load = "not-found" },
+		{ unit = "-H evil@x.service", load = "loaded" },
+		{ unit = "a.service", load = "loaded" },
+	}
+)
+eq(table.concat(ids, " "), "a.service app-x@autostart.service rclone@gdrive.service", "instances of a template are found, once")
+eq(table.concat(m.units({ { unit_file = "a.service" } }, nil), " "), "a.service", "no list of running units")
+
 -- Mount folder
 eq(m.folder(gd, mounts), "/home/a/Cloud/Google Drive", "folder with a space")
 eq(m.folder(unit({ ExecStart = exec("/usr/bin/rclone mount Mega: /home/a/Cloud/Mega2") }), mounts), nil, "prefix is not a match")

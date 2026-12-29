@@ -148,6 +148,27 @@ function M.validUnit(id)
 		and id:match("@%.service$") == nil
 end
 
+-- Every service worth looking at. systemd lists files and loaded units apart,
+-- and an instance such as rclone@gdrive.service is only among the loaded ones.
+function M.units(files, loaded)
+	local ids, seen = {}, {}
+	local function add(id)
+		if M.validUnit(id) and not seen[id] then
+			seen[id] = true
+			ids[#ids + 1] = id
+		end
+	end
+	for _, f in ipairs(files) do
+		add(f.unit_file)
+	end
+	for _, u in ipairs(loaded or {}) do
+		if u.load == "loaded" then
+			add(u.unit)
+		end
+	end
+	return ids
+end
+
 function M.folder(unit, mounts)
 	local best = nil
 	local argv = " " .. (unit.ExecStart or "") .. " "
