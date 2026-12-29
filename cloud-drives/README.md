@@ -40,6 +40,8 @@ A new service can get a nicer name and a logo. **Find** looks the brand up on [S
 
 It doesn't have to be rclone. One of my own two syncs is a plain script, and a restic backup or a Jellyfin server would fit in just as well. You see if it runs, you get its log and a notification when it fails, and you can start it again. If it has a timer, you can change the times too.
 
+Apps like Nextcloud or Dropbox can be on the list too, if systemd starts them when you log in. But then the panel only knows that the app is running. If it's stuck on a conflict or wants you to sign in again, you'll have to hear that from the app itself.
+
 Free space, the pie and the folder button are only for rclone drives. Other mounts, like sshfs or a Samba share, won't show up as drives.
 
 ## Making it yours
