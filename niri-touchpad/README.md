@@ -35,7 +35,7 @@ noctalia msg panel-toggle mountaindave27/niri-touchpad:panel
 
 ## A key for it
 
-If the touchpad key on your laptop is as decorative as mine was, give the job to another one. In your niri config:
+If your laptop has no key for the touchpad, or has one that does nothing, give the job to another one. In your niri config:
 
 ```kdl
 binds {
@@ -77,4 +77,4 @@ input {
 
 The whole block on one line, or several options on one line, is too much for it. It tells you so and changes nothing.
 
-It also guesses whether a mouse is connected from what the system reports, and some keyboards and USB receivers claim to be mice. In that case the tile may show the wrong thing. niri makes its own decision, so the touchpad itself isn't affected by the guess.
+It also guesses whether a mouse is connected from what the system reports, and some keyboards and USB receivers claim to be mice. This only plays a part when "Disable when a mouse is connected" is on. If the guess is wrong, the tile shows the wrong state and the right click or the key may do the opposite of what you expect. The first switch in the panel doesn't guess.
