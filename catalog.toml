@@ -1,0 +1,14 @@
+# Noctalia reads this list to show what is here.
+# When a plugin's version changes, change it here too.
+
+[[plugin]]
+id = "mountaindave27/niri-touchpad"
+name = "Niri Touchpad"
+version = "1.0.0"
+author = "MountainDave27"
+license = "MIT"
+icon = "pointer"
+description = "Turn the touchpad on or off and change its niri input settings from a control-center tile and panel."
+plugin_api = 43
+tags = ["niri", "panel", "shortcut", "system", "utility"]
+dependencies = ["niri"]
