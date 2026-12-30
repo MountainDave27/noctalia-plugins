@@ -314,15 +314,25 @@ local function row(it)
 	elseif bad then
 		glyph = "alert-circle"
 	end
-	local title = { text(it.name, 14, "on_surface", { fontWeight = "semibold", maxLines = 1 }) }
+	local title = text(it.name, 14, "on_surface", { fontWeight = "semibold", maxLines = 1 })
+	local under = nil
 	if it.kind ~= "drive" then
 		-- Who does the work: the systemd service behind the name.
-		table.insert(title, text(it.unit:gsub("%.service$", ""), 11, "on_surface_variant/0.8", { maxLines = 1, flexGrow = 1 }))
+		local unit = it.unit:gsub("%.service$", "")
+		local label = text(unit, 11, "on_surface_variant/0.8", { maxLines = 1, flexGrow = 1 })
+		if model.fitsBeside(it.name, unit) then
+			title = ui.row({ gap = 8, align = "center" }, { title, label })
+		else
+			under = label
+		end
 	end
 	local about = {
-			ui.row({ gap = 8, align = "center" }, title),
+			title,
 			text(where(it), 12, bad and "error" or it.level == "busy" and accent or "on_surface_variant", { maxLines = 2 }),
 	}
+	if under then
+		table.insert(about, 2, under)
+	end
 	if it.kind ~= "drive" and not compact and it.note and it.note ~= "" and it.note ~= it.name then
 		table.insert(about, text(it.note, 11, "on_surface_variant/0.8", { maxLines = 1 }))
 	end
@@ -700,7 +710,11 @@ end
 -- Shortcuts belong to the compositor, so we hand over a line ready to paste.
 local function shortcutCard()
 	local command = "noctalia msg panel-toggle " .. model.ID .. ":panel"
-	local bind = model.bindLine(noctalia.compositor.name(), command)
+	local config = noctalia.getenv("XDG_CONFIG_HOME")
+	if not config or config == "" then
+		config = (noctalia.getenv("HOME") or "") .. "/.config"
+	end
+	local bind = model.bindLine(noctalia.compositor.name(), command, noctalia.fileExists(config .. "/hypr/hyprland.lua"))
 	return card({ ui.row({ gap = 10, paddingH = 12, paddingV = 10, align = "center" }, {
 		ui.column({ gap = 2, flexGrow = 1 }, {
 			text(tr("shortcut.title"), 14, "on_surface", { fontWeight = "medium" }),

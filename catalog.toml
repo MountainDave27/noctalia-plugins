@@ -16,7 +16,7 @@ dependencies = ["niri"]
 [[plugin]]
 id = "mountaindave27/cloud-drives"
 name = "Cloud Drives"
-version = "1.0.1"
+version = "1.0.2"
 author = "MountainDave27"
 license = "MIT"
 icon = "cloud"

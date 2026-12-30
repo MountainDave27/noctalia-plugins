@@ -348,6 +348,11 @@ local function discover()
 	noctalia.runAsync({ "rclone", "listremotes", "--long", "--ask-password=false" }, function(r)
 		if r.exitCode == 0 then
 			types = model.parseRemotes(r.stdout)
+			-- The list may be drawn already, without logos.
+			if catalog and not discovering then
+				publishCatalog()
+				poll()
+			end
 		end
 	end)
 	local function failed()

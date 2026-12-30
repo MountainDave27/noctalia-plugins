@@ -230,8 +230,11 @@ end
 -- `rclone listremotes --long`: remote name -> type.
 function M.parseRemotes(text)
 	local out = {}
-	for name, kind in (text or ""):gmatch("([^\n:]+):%s*([^\n]-)%s*\n") do
-		out[name] = kind
+	for line in (text or ""):gmatch("[^\r\n]+") do
+		local name, kind = line:match("^([^:]+):%s*(.-)%s*$")
+		if name then
+			out[name] = kind
+		end
 	end
 	return out
 end
@@ -435,14 +438,25 @@ function M.guiUrl(text)
 	return nil
 end
 
+-- Whether a service's own name still fits on the line behind the name we show.
+-- Counted in bytes, so wide scripts give up sooner instead of running over.
+function M.fitsBeside(name, unit)
+	return #name * 8 + #unit * 6 <= 230
+end
+
 -- The line to paste into the compositor's config, or nil if we don't know it.
-function M.bindLine(compositor, command)
+-- lua: Hyprland 0.55 and newer can be set up in hyprland.lua instead.
+function M.bindLine(compositor, command, lua)
 	if compositor == "niri" then
 		local words = {}
 		for w in command:gmatch("%S+") do
 			words[#words + 1] = '"' .. w .. '"'
 		end
 		return "Mod+Shift+C { spawn " .. table.concat(words, " ") .. "; }"
+	elseif compositor == "umbriel" then
+		return '"Mod+Shift+C" = "spawn ' .. command .. '"'
+	elseif compositor == "hyprland" and lua then
+		return 'hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("' .. command .. '"))'
 	elseif compositor == "hyprland" then
 		return "bind = SUPER SHIFT, C, exec, " .. command
 	elseif compositor == "sway" then

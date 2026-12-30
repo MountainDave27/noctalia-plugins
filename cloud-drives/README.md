@@ -50,7 +50,7 @@ Colours, fonts and corners come from your Noctalia theme. The gear opens the set
 
 There's an icon for the bar, which can stay hidden until something goes wrong, and a tile for the Control Center (Settings → Control Center → Shortcuts, **Cloud Drives**).
 
-For a key, **Keyboard shortcut** at the bottom of the list copies a ready line for niri, Hyprland or Sway. On niri, for example:
+For a key, **Keyboard shortcut** at the bottom of the list copies a ready line for niri, Umbriel, Hyprland or Sway. On niri, for example:
 
 ```kdl
 Mod+Shift+C { spawn "noctalia" "msg" "panel-toggle" "mountaindave27/cloud-drives:panel"; }

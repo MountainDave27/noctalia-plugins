@@ -205,6 +205,18 @@ eq(m.guiUrl(""), nil, "no address")
 -- Shortcut
 eq(m.bindLine("niri", "noctalia msg x"), 'Mod+Shift+C { spawn "noctalia" "msg" "x"; }', "niri bind")
 eq(m.bindLine("kde", "x"), nil, "unknown compositor")
+eq(m.bindLine("umbriel", "noctalia msg x"), '"Mod+Shift+C" = "spawn noctalia msg x"', "umbriel bind")
+eq(m.bindLine("hyprland", "noctalia msg x"), "bind = SUPER SHIFT, C, exec, noctalia msg x", "hyprland.conf bind")
+eq(m.bindLine("hyprland", "noctalia msg x", true), 'hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("noctalia msg x"))', "hyprland.lua bind")
+
+-- Noctalia cuts the last line ending off what a command printed.
+eq(m.parseRemotes("gdrive: drive").gdrive, "drive", "the only remote")
+eq(m.parseRemotes("a:   mega\ngoogle photos: google photos")["google photos"], "google photos", "the last remote")
+eq(m.parseRemotes("a: mega\r\nb: drive\r\n").a, "mega", "line endings")
+
+eq(m.fitsBeside("Dropbox", "dropbox-sync"), true, "short name, service beside it")
+eq(m.fitsBeside("Synchronise the CAD drawings folder", "cad-sync"), false, "long name")
+eq(m.fitsBeside("CAD", "synchronise-the-cad-drawings-folder"), false, "long service")
 
 -- Relative time
 local function ago(s) local k, c = m.ago(s); return k .. ":" .. tostring(c) end
