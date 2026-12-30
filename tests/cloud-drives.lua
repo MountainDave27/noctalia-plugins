@@ -203,9 +203,9 @@ eq(m.guiUrl("GUI available at http://127.0.0.1:80@evil.example/"), nil, "address
 eq(m.guiUrl(""), nil, "no address")
 
 -- Shortcut
-eq(m.bindLine("niri", "noctalia msg x"), 'Mod+Shift+C { spawn "noctalia" "msg" "x"; }', "niri bind")
+eq(m.bindLine("niri", "noctalia msg x"), 'Mod+Shift+C repeat=false { spawn "noctalia" "msg" "x"; }', "niri bind")
 eq(m.bindLine("kde", "x"), nil, "unknown compositor")
-eq(m.bindLine("umbriel", "noctalia msg x"), '"Mod+Shift+C" = "spawn noctalia msg x"', "umbriel bind")
+eq(m.bindLine("umbriel", "noctalia msg x"), '"Mod+Shift+C" = { action = "spawn noctalia msg x", repeat = false }', "umbriel bind")
 eq(m.bindLine("hyprland", "noctalia msg x"), "bind = SUPER SHIFT, C, exec, noctalia msg x", "hyprland.conf bind")
 eq(m.bindLine("hyprland", "noctalia msg x", true), 'hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("noctalia msg x"))', "hyprland.lua bind")
 

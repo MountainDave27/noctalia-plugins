@@ -35,7 +35,7 @@ The plugin was already in that part of the config, so it got a few more switches
 Set one up before you turn the touchpad off with no mouse around. **Keyboard shortcut** at the bottom of the panel copies a ready line for the `binds` part of your niri config. For example:
 
 ```kdl
-Mod+F9 { spawn "noctalia" "msg" "plugin" "mountaindave27/niri-touchpad:service" "all" "toggle"; }
+Mod+F9 repeat=false { spawn "noctalia" "msg" "plugin" "mountaindave27/niri-touchpad:service" "all" "toggle"; }
 ```
 
 Too late, and the touchpad is already off? This in a terminal brings it back:

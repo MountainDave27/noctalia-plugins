@@ -452,9 +452,9 @@ function M.bindLine(compositor, command, lua)
 		for w in command:gmatch("%S+") do
 			words[#words + 1] = '"' .. w .. '"'
 		end
-		return "Mod+Shift+C { spawn " .. table.concat(words, " ") .. "; }"
+		return "Mod+Shift+C repeat=false { spawn " .. table.concat(words, " ") .. "; }"
 	elseif compositor == "umbriel" then
-		return '"Mod+Shift+C" = "spawn ' .. command .. '"'
+		return '"Mod+Shift+C" = { action = "spawn ' .. command .. '", repeat = false }'
 	elseif compositor == "hyprland" and lua then
 		return 'hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("' .. command .. '"))'
 	elseif compositor == "hyprland" then

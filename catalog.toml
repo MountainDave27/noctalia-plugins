@@ -4,7 +4,7 @@
 [[plugin]]
 id = "mountaindave27/niri-touchpad"
 name = "Niri Touchpad"
-version = "1.1.0"
+version = "1.1.1"
 author = "MountainDave27"
 license = "MIT"
 icon = "pointer"
@@ -16,7 +16,7 @@ dependencies = ["niri"]
 [[plugin]]
 id = "mountaindave27/cloud-drives"
 name = "Cloud Drives"
-version = "1.0.2"
+version = "1.0.3"
 author = "MountainDave27"
 license = "MIT"
 icon = "cloud"

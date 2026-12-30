@@ -27,7 +27,7 @@ local GROUPS = {
 	},
 }
 
-local BIND = 'Mod+F9 { spawn "noctalia" "msg" "plugin" "' .. touchpad.ID .. ':service" "all" "toggle"; }'
+local BIND = 'Mod+F9 repeat=false { spawn "noctalia" "msg" "plugin" "' .. touchpad.ID .. ':service" "all" "toggle"; }'
 
 -- The user's look: plugin settings and the shell's corner radius.
 local accent, compact, cards, corners = "primary", false, true, 1

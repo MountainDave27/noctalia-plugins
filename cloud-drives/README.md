@@ -53,7 +53,7 @@ There's an icon for the bar, which can stay hidden until something goes wrong, a
 For a key, **Keyboard shortcut** at the bottom of the list copies a ready line for niri, Umbriel, Hyprland or Sway. On niri, for example:
 
 ```kdl
-Mod+Shift+C { spawn "noctalia" "msg" "panel-toggle" "mountaindave27/cloud-drives:panel"; }
+Mod+Shift+C repeat=false { spawn "noctalia" "msg" "panel-toggle" "mountaindave27/cloud-drives:panel"; }
 ```
 
 ## rclone's own GUI
